@@ -3,6 +3,7 @@ import './index.css'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import Courses from './components/Courses'
+import SkillCard from './components/SkillCard'
 
 function App() {
 
@@ -10,7 +11,8 @@ function App() {
     <>
     <Navbar/>
       <Hero />
-      <Courses/>
+      <Courses />
+      <SkillCard title="React.js" level={85} />
      </>
   )
 }
