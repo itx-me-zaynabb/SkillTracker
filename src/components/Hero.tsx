@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 import FloatingIcons from "./FloatingIcons";
 
 const Hero: FC = () => {
-  // Bubbles array
-  const bubbles = Array.from({ length: 15 });
+  // 25 bubbles
+  const bubbles = Array.from({ length: 25 });
 
   return (
     <section className="relative h-screen flex flex-col md:flex-row items-center justify-between px-6 overflow-hidden">
