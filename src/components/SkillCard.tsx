@@ -25,12 +25,19 @@ const SkillCard: FC<SkillCardProps> = ({ title, level }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: Math.random() * 0.5 }}
-      className="glass-card p-6 flex flex-col items-center text-center"
+      whileHover={{ scale: 1.05, boxShadow: "0 0 20px #00FFFF" }}
+      className="glass-card p-6 flex flex-col items-center text-center cursor-pointer transition-shadow"
     >
-      <div className="text-5xl mb-4">
+      <motion.div
+        animate={{ y: [0, -10, 0] }}
+        transition={{ repeat: Infinity, duration: 2 }}
+        className="text-5xl mb-4"
+      >
         {skillIcons[title] || "💡"}
-      </div>
+      </motion.div>
+
       <h3 className="text-white font-bold text-xl mb-2">{title}</h3>
+
       <div className="w-full bg-white/20 rounded-full h-3 mb-2 overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
@@ -39,6 +46,7 @@ const SkillCard: FC<SkillCardProps> = ({ title, level }) => {
           className="h-3 bg-cyan-400 rounded-full"
         />
       </div>
+
       <span className="text-muted text-sm">{level}% Proficiency</span>
     </motion.div>
   );
