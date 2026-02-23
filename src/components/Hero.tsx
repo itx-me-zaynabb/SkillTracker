@@ -1,15 +1,8 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { FC, useCallback } from "react";
-import Particles from "react-tsparticles";
-import { loadSlim } from "tsparticles-slim";
+import type { FC } from "react";
 import { motion } from "framer-motion";
 import FloatingIcons from "./FloatingIcons";
 
 const Hero: FC = () => {
-  const particlesInit = useCallback(async (engine: any) => {
-    await loadSlim(engine);
-  }, []);
-
   return (
     <section className="relative h-screen flex flex-col md:flex-row items-center justify-between px-6 overflow-hidden">
 
@@ -48,27 +41,6 @@ const Hero: FC = () => {
         <FloatingIcons />
       </motion.div>
 
-      {/* PARTICLES BACKGROUND */}
-      <Particles
-        id="tsparticles"
-        init={particlesInit}
-        options={{
-          fullScreen: { enable: false },
-          background: { color: "#0B1E3D" },
-          fpsLimit: 60,
-          interactivity: {
-            events: { onHover: { enable: true, mode: "repulse" } },
-          },
-          particles: {
-            color: { value: "#00FFFF" },
-            move: { direction: "top", speed: 1.5, outModes: { default: "out" } },
-            number: { value: 60, density: { enable: true, area: 800 } },
-            opacity: { value: 0.6 },
-            size: { value: { min: 4, max: 10 } },
-          },
-        }}
-        className="absolute inset-0 z-0"
-      />
     </section>
   );
 };
