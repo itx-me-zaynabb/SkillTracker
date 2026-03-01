@@ -5,16 +5,25 @@ const icons = ["🎓", "📚", "💻", "📝", "🖥️"];
 
 const FloatingIcons: FC = () => {
   return (
-    <div className="absolute inset-0 flex flex-wrap justify-center items-center pointer-events-none">
+    <div className="absolute inset-0 pointer-events-none">
       {icons.map((icon, i) => (
         <motion.div
           key={i}
-          animate={{ y: [0, -20, 0] }}
-          transition={{ repeat: Infinity, duration: 3 + i, delay: i * 0.5 }}
-          className="floating-icon"
+          animate={{
+            y: [0, -30, 0],
+            rotate: [0, 10, -10, 0],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{
+            repeat: Infinity,
+            duration: 4 + i,
+            ease: "easeInOut",
+          }}
+          className="absolute text-3xl"
           style={{
-            left: `${10 + i * 18}%`,
-            top: `${20 + i * 10}%`,
+            left: `${15 + i * 15}%`,
+            top: `${20 + i * 12}%`,
+            filter: `blur(${i * 0.5}px)`,
           }}
         >
           {icon}
