@@ -1,5 +1,4 @@
-// SkillCard.tsx
-import type { FC } from "react";
+import { FC } from "react";
 import { motion } from "framer-motion";
 
 interface SkillCardProps {
@@ -19,10 +18,11 @@ const skillIcons: { [key: string]: string } = {
 const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 80 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: index * 0.15 }}
+      layout
+      initial={{ opacity: 0, y: 60 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -40 }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
       whileHover={{
         rotateX: 6,
         rotateY: -6,
@@ -35,15 +35,21 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
 
       {/* Main Card */}
       <div
-        className="relative rounded-2xl p-8 bg-gradient-to-br from-[#112D50] to-[#0B1E3D] 
-        border border-cyan-400/20 backdrop-blur-xl 
-        shadow-[0_20px_40px_rgba(0,0,0,0.4)] 
+        className="relative rounded-2xl p-8 bg-gradient-to-br from-[#112D50] to-[#0B1E3D]
+        border border-cyan-400/20 backdrop-blur-xl
+        shadow-[0_20px_40px_rgba(0,0,0,0.4)]
         transition-all duration-500"
         style={{ transformStyle: "preserve-3d" }}
       >
-        {/* Split Top Section */}
+        {/* Top Section */}
         <div className="flex items-center justify-between mb-6">
-          <div className="text-5xl">{skillIcons[title]}</div>
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+            className="text-5xl"
+          >
+            {skillIcons[title]}
+          </motion.div>
 
           <div className="text-right">
             <h3 className="text-white text-xl font-bold">{title}</h3>
@@ -53,21 +59,22 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
           </div>
         </div>
 
-        {/* Animated Progress */}
+        {/* Progress Bar */}
         <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: `${level}%` }}
+            viewport={{ once: true }}
             transition={{ duration: 1.4, ease: "easeInOut" }}
             className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 shadow-[0_0_15px_rgba(34,211,238,0.8)]"
           />
         </div>
 
-        {/* Floating Accent Line */}
+        {/* Moving Accent Line */}
         <motion.div
           animate={{ x: [0, 20, 0] }}
           transition={{ repeat: Infinity, duration: 3 }}
-          className="absolute bottom-3 left-6 w-16 h-[2px] bg-cyan-400/50"
+          className="absolute bottom-4 left-8 w-16 h-[2px] bg-cyan-400/50"
         />
       </div>
     </motion.div>
