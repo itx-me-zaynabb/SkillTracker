@@ -13,10 +13,10 @@ const ProgressTracker: FC = () => {
         <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-cyan-400/30 -translate-x-1/2" />
 
         {[
-          { year: "2022", text: "Started with HTML, CSS & JavaScript" },
-          { year: "2023", text: "Built React applications & REST APIs" },
-          { year: "2024", text: "Full-stack with Node.js & MongoDB" },
-          { year: "2025", text: "Production-level scalable systems" },
+          { year: "2023", text: "Started with HTML, CSS & JavaScript" },
+          { year: "2024", text: "Built React applications & REST APIs" },
+          { year: "2025", text: "Full-stack with Node.js & MongoDB" },
+          { year: "2026", text: "Production-level scalable systems" },
         ].map((item, index) => (
           <motion.div
             key={index}
