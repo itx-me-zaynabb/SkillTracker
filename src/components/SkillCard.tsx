@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC, useState } from "react";
+import { FC } from "react";
 import { motion } from "framer-motion";
 
 interface SkillCardProps {
@@ -8,101 +7,76 @@ interface SkillCardProps {
   index: number;
 }
 
-const skillData: any = {
-  "React.js": {
-    icon: "⚛️",
-    projects: ["Dashboard UI", "E-commerce Frontend", "Portfolio SPA"],
-  },
-  "TypeScript": {
-    icon: "🟦",
-    projects: ["Type-safe APIs", "Reusable Components Library"],
-  },
-  "Node.js": {
-    icon: "🟢",
-    projects: ["REST API", "Auth System", "Socket Server"],
-  },
-  "MongoDB": {
-    icon: "🍃",
-    projects: ["User Data Modeling", "Aggregation Pipelines"],
-  },
-  "TailwindCSS": {
-    icon: "💨",
-    projects: ["Design System", "Responsive Layout Engine"],
-  },
+const skillIcons: { [key: string]: string } = {
+  "React.js": "⚛️",
+  "TypeScript": "🟦",
+  "Node.js": "🟢",
+  "MongoDB": "🍃",
+  "TailwindCSS": "💨",
 };
 
 const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
-  const [flipped, setFlipped] = useState(false);
-  const data = skillData[title];
-
   return (
     <motion.div
       layout
       initial={{ opacity: 0, y: 60 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1 }}
-      className="perspective-[1200px]"
+      exit={{ opacity: 0, y: -40 }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      whileHover={{
+        rotateX: 6,
+        rotateY: -6,
+        scale: 1.03,
+      }}
+      className="relative group perspective-[1000px]"
     >
-      <motion.div
-        onClick={() => setFlipped(!flipped)}
-        animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ duration: 0.8 }}
-        className="relative w-full h-[260px] cursor-pointer"
+      {/* Glow Border */}
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 opacity-0 group-hover:opacity-100 blur-md transition duration-500" />
+
+      {/* Main Card */}
+      <div
+        className="relative rounded-2xl p-8 bg-gradient-to-br from-[#112D50] to-[#0B1E3D]
+        border border-cyan-400/20 backdrop-blur-xl
+        shadow-[0_20px_40px_rgba(0,0,0,0.4)]
+        transition-all duration-500"
         style={{ transformStyle: "preserve-3d" }}
       >
-        {/* FRONT */}
-        <div
-          className="absolute inset-0 rounded-2xl p-6 bg-gradient-to-br from-[#112D50] to-[#0B1E3D]
-          border border-cyan-400/20 backdrop-blur-xl shadow-xl"
-          style={{ backfaceVisibility: "hidden" }}
-        >
-          <div className="flex items-center justify-between mb-6">
-            <div className="text-5xl">{data.icon}</div>
-            <div className="text-right">
-              <h3 className="text-white text-xl font-bold">{title}</h3>
-              <span className="text-cyan-300 text-sm">{level}%</span>
-            </div>
-          </div>
+        {/* Top Section */}
+        <div className="flex items-center justify-between mb-6">
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+            className="text-5xl"
+          >
+            {skillIcons[title]}
+          </motion.div>
 
-          <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              whileInView={{ width: `${level}%` }}
-              transition={{ duration: 1.4 }}
-              className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"
-            />
+          <div className="text-right">
+            <h3 className="text-white text-xl font-bold">{title}</h3>
+            <span className="text-cyan-300 text-sm">
+              {level}% Proficiency
+            </span>
           </div>
-
-          <p className="text-xs text-cyan-200 mt-4 opacity-70">
-            Click to view related projects →
-          </p>
         </div>
 
-        {/* BACK */}
-        <div
-          className="absolute inset-0 rounded-2xl p-6 bg-gradient-to-br from-[#0B1E3D] to-[#112D50]
-          border border-cyan-400/20 backdrop-blur-xl shadow-xl flex flex-col justify-center"
-          style={{
-            backfaceVisibility: "hidden",
-            transform: "rotateY(180deg)",
-          }}
-        >
-          <h4 className="text-white font-bold mb-4 text-center">
-            Related Projects
-          </h4>
-
-          <ul className="space-y-2">
-            {data.projects.map((project: string, i: number) => (
-              <li
-                key={i}
-                className="text-cyan-300 text-sm border-b border-cyan-400/20 pb-1"
-              >
-                {project}
-              </li>
-            ))}
-          </ul>
+        {/* Progress Bar */}
+        <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: `${level}%` }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.4, ease: "easeInOut" }}
+            className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 shadow-[0_0_15px_rgba(34,211,238,0.8)]"
+          />
         </div>
-      </motion.div>
+
+        {/* Moving Accent Line */}
+        <motion.div
+          animate={{ x: [0, 20, 0] }}
+          transition={{ repeat: Infinity, duration: 3 }}
+          className="absolute bottom-4 left-8 w-16 h-[2px] bg-cyan-400/50"
+        />
+      </div>
     </motion.div>
   );
 };
