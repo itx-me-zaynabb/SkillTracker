@@ -1,4 +1,5 @@
-import { FC, useState } from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { type FC, useState } from "react";
 import { motion } from "framer-motion";
 
 interface SkillCardProps {
