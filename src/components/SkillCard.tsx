@@ -1,53 +1,75 @@
+// SkillCard.tsx
 import type { FC } from "react";
 import { motion } from "framer-motion";
 
 interface SkillCardProps {
   title: string;
   level: number;
+  index: number;
 }
 
 const skillIcons: { [key: string]: string } = {
   "React.js": "⚛️",
   "TypeScript": "🟦",
-  "TailwindCSS": "💨",
-  "Framer Motion": "🎬",
-  "Node.js": "🟩",
-  "Nest.js": "🏗️",
-  "Socket.IO": "📡",
-  "API Integration": "🔗",
+  "Node.js": "🟢",
   "MongoDB": "🍃",
+  "TailwindCSS": "💨",
 };
 
-const SkillCard: FC<SkillCardProps> = ({ title, level }) => {
+const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 80 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: Math.random() * 0.5 }}
-      whileHover={{ scale: 1.05, boxShadow: "0 0 20px #00FFFF" }}
-      className="glass-card p-6 flex flex-col items-center text-center cursor-pointer transition-shadow"
+      transition={{ duration: 0.8, delay: index * 0.15 }}
+      whileHover={{
+        rotateX: 6,
+        rotateY: -6,
+        scale: 1.03,
+      }}
+      className="relative group perspective-[1000px]"
     >
-      <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        className="text-5xl mb-4"
+      {/* Glow Border */}
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 opacity-0 group-hover:opacity-100 blur-md transition duration-500" />
+
+      {/* Main Card */}
+      <div
+        className="relative rounded-2xl p-8 bg-gradient-to-br from-[#112D50] to-[#0B1E3D] 
+        border border-cyan-400/20 backdrop-blur-xl 
+        shadow-[0_20px_40px_rgba(0,0,0,0.4)] 
+        transition-all duration-500"
+        style={{ transformStyle: "preserve-3d" }}
       >
-        {skillIcons[title] || "💡"}
-      </motion.div>
+        {/* Split Top Section */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="text-5xl">{skillIcons[title]}</div>
 
-      <h3 className="text-white font-bold text-xl mb-2">{title}</h3>
+          <div className="text-right">
+            <h3 className="text-white text-xl font-bold">{title}</h3>
+            <span className="text-cyan-300 text-sm">
+              {level}% Proficiency
+            </span>
+          </div>
+        </div>
 
-      <div className="w-full bg-white/20 rounded-full h-3 mb-2 overflow-hidden">
+        {/* Animated Progress */}
+        <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: `${level}%` }}
+            transition={{ duration: 1.4, ease: "easeInOut" }}
+            className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 shadow-[0_0_15px_rgba(34,211,238,0.8)]"
+          />
+        </div>
+
+        {/* Floating Accent Line */}
         <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: `${level}%` }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
-          className="h-3 bg-cyan-400 rounded-full"
+          animate={{ x: [0, 20, 0] }}
+          transition={{ repeat: Infinity, duration: 3 }}
+          className="absolute bottom-3 left-6 w-16 h-[2px] bg-cyan-400/50"
         />
       </div>
-
-      <span className="text-muted text-sm">{level}% Proficiency</span>
     </motion.div>
   );
 };

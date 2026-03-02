@@ -1,3 +1,4 @@
+// FloatingIcons.tsx
 import type { FC } from "react";
 import { motion } from "framer-motion";
 
