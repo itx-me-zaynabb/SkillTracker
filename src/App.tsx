@@ -14,9 +14,7 @@ function App() {
     <Navbar/>
       <Hero />
       <Courses />
-      <SkillCard title="React.js" level={85} index={0} />
-      <SkillCard title="TypeScript" level={75} index={1} />
-      <SkillCard title="Node.js" level={70} index={2} />
+      <SkillCard title="React.js" level={85} />
       <ProgressTracker />
       <Footer/>
      </>
