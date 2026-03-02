@@ -1,9 +1,5 @@
 import { useRef, useState, type FC } from "react";
-import {
-  motion,
-  useMotionValue,
-  useTransform,
-} from "framer-motion";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { Atom, FileCode2, Server, Database, Wind } from "lucide-react";
 
 interface SkillCardProps {
@@ -46,7 +42,6 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
   // Magnetic Tilt
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-
   const rotateX = useTransform(y, [-60, 60], [8, -8]);
   const rotateY = useTransform(x, [-60, 60], [-8, 8]);
 
@@ -72,7 +67,7 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.12, type: "spring" }}
       viewport={{ once: true }}
-      className="relative w-full h-[320px]"
+      className="relative w-full h-[300px] sm:h-[340px] md:h-[380px] max-w-[280px] sm:max-w-[320px] md:max-w-[360px]"
       style={{ perspective: 1600 }}
     >
       <motion.div
@@ -81,31 +76,31 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
         onMouseMove={handleMove}
         onMouseLeave={reset}
         transition={{ type: "spring", stiffness: 200, damping: 18 }}
-        className="relative w-full h-full cursor-pointer"
+        className="relative w-full h-full cursor-pointer rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-lg"
       >
         <motion.div
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ duration: 0.6 }}
-          className="relative w-full h-full"
           style={{ transformStyle: "preserve-3d" }}
+          className="relative w-full h-full"
           onClick={() => setFlipped(!flipped)}
         >
           {/* ===== FRONT ===== */}
           <div
-            className="absolute inset-0 rounded-3xl p-8
+            className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-8
             bg-gradient-to-br from-[#0B1E3D]/90 to-[#112D50]/90
             backdrop-blur-2xl border border-white/10
             shadow-[0_30px_70px_rgba(0,0,0,0.6)]
             overflow-hidden"
             style={{ backfaceVisibility: "hidden" }}
           >
-            {/* Animated Mesh Glow */}
+            {/* Neon Glow */}
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-              className="absolute -top-32 -right-32 w-72 h-72 
-              bg-gradient-to-r from-cyan-400/20 to-purple-500/20 
-              rounded-full blur-3xl"
+              className="absolute -top-28 -right-28 w-60 h-60
+              bg-gradient-to-r from-cyan-400/30 via-purple-400/30 to-pink-400/30
+              rounded-full blur-3xl animate-pulse"
             />
 
             <div className="flex justify-between items-center mb-10 relative z-10">
@@ -122,13 +117,11 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
                 <h3 className="text-white text-xl font-semibold tracking-wide">
                   {title}
                 </h3>
-                <p className="text-cyan-300 text-sm">
-                  {level}% Expertise
-                </p>
+                <p className="text-cyan-300 text-sm">{level}% Expertise</p>
               </div>
             </div>
 
-            {/* Premium Progress */}
+            {/* Progress Bar */}
             <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden relative z-10">
               <motion.div
                 initial={{ width: 0 }}
@@ -147,7 +140,7 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
 
           {/* ===== BACK ===== */}
           <div
-            className="absolute inset-0 rounded-3xl p-8
+            className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-8
             bg-gradient-to-br from-[#0B1E3D] to-[#091428]
             backdrop-blur-2xl border border-white/10
             shadow-[0_30px_70px_rgba(0,0,0,0.7)]
@@ -161,13 +154,13 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
               Featured Projects
             </h4>
 
-            <ul className="space-y-3">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {data.projects.map((project: string, i: number) => (
                 <motion.li
                   key={i}
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.15 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.12 }}
                   className="text-cyan-300 text-sm border-b border-white/10 pb-2"
                 >
                   {project}
