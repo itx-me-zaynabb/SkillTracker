@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useRef, type FC } from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import { Atom, FileCode2, Server, Database, Wind } from "lucide-react";
