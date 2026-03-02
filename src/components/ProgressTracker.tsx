@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 {/* SKILL GROWTH TIMELINE */}
 
 <div className="mt-28">
