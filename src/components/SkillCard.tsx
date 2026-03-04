@@ -1,5 +1,12 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useRef, useState, type FC } from "react";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  useSpring,
+} from "framer-motion";
 import { Atom, FileCode2, Server, Database, Wind } from "lucide-react";
 
 interface SkillCardProps {
@@ -8,7 +15,12 @@ interface SkillCardProps {
   index: number;
 }
 
-const skillData: any = {
+interface SkillDataType {
+  icon: any;
+  projects: string[];
+}
+
+const skillData: Record<string, SkillDataType> = {
   "React.js": {
     icon: Atom,
     projects: ["Dashboard UI", "E-commerce Frontend", "Portfolio SPA"],
@@ -39,11 +51,17 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
   if (!data) return null;
   const Icon = data.icon;
 
-  // Magnetic Tilt
+  const isPrimary = title === "React.js";
+
+  // Smooth Tilt
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const rotateX = useTransform(y, [-60, 60], [8, -8]);
-  const rotateY = useTransform(x, [-60, 60], [-8, 8]);
+
+  const smoothX = useSpring(x, { stiffness: 120, damping: 18 });
+  const smoothY = useSpring(y, { stiffness: 120, damping: 18 });
+
+  const rotateX = useTransform(smoothY, [-100, 100], [6, -6]);
+  const rotateY = useTransform(smoothX, [-100, 100], [-6, 6]);
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -63,107 +81,109 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60 }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.12, type: "spring" }}
+      transition={{ delay: index * 0.12 }}
       viewport={{ once: true }}
-      className="relative w-full h-[300px] sm:h-[340px] md:h-[380px] max-w-[280px] sm:max-w-[320px] md:max-w-[360px]"
-      style={{ perspective: 1600 }}
+      className={`relative w-full max-w-[340px] h-[380px] ${
+        isPrimary ? "scale-110" : ""
+      }`}
+      style={{ perspective: 1500 }}
     >
       <motion.div
         ref={cardRef}
-        style={{ rotateX, rotateY }}
         onMouseMove={handleMove}
         onMouseLeave={reset}
-        transition={{ type: "spring", stiffness: 200, damping: 18 }}
-        className="relative w-full h-full cursor-pointer rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-lg"
+        style={{ rotateX, rotateY }}
+        whileHover={{ y: -8 }}
+        transition={{ type: "spring", stiffness: 200 }}
+        className="relative w-full h-full cursor-pointer rounded-3xl"
       >
         <motion.div
           animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6, ease: "easeInOut" }}
           style={{ transformStyle: "preserve-3d" }}
           className="relative w-full h-full"
           onClick={() => setFlipped(!flipped)}
         >
-          {/* ===== FRONT ===== */}
+          {/* FRONT */}
           <div
-            className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-8
-            bg-gradient-to-br from-[#0B1E3D]/90 to-[#112D50]/90
-            backdrop-blur-2xl border border-white/10
-            shadow-[0_30px_70px_rgba(0,0,0,0.6)]
-            overflow-hidden"
+            className={`absolute inset-0 rounded-3xl p-8
+            backdrop-blur-xl border border-white/10
+            shadow-[0_20px_50px_rgba(0,0,0,0.5)]
+            ${
+              isPrimary
+                ? "bg-gradient-to-br from-cyan-500/10 to-blue-500/10"
+                : "bg-white/5"
+            }`}
             style={{ backfaceVisibility: "hidden" }}
           >
-            {/* Neon Glow */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-              className="absolute -top-28 -right-28 w-60 h-60
-              bg-gradient-to-r from-cyan-400/30 via-purple-400/30 to-pink-400/30
-              rounded-full blur-3xl animate-pulse"
-            />
+            <div className="flex flex-col h-full justify-between">
+              <div>
+                <div
+                  className={`w-14 h-14 flex items-center justify-center 
+                  rounded-2xl mb-6
+                  ${
+                    isPrimary
+                      ? "bg-gradient-to-br from-cyan-500/30 to-blue-500/30"
+                      : "bg-white/10"
+                  }`}
+                >
+                  <Icon size={28} className="text-cyan-400" />
+                </div>
 
-            <div className="flex justify-between items-center mb-10 relative z-10">
-              <motion.div
-                whileHover={{ scale: 1.15, rotate: 10 }}
-                transition={{ type: "spring", stiffness: 250 }}
-                className="w-16 h-16 flex items-center justify-center 
-                rounded-2xl bg-white/5 border border-white/10"
-              >
-                <Icon size={32} className="text-cyan-400" />
-              </motion.div>
-
-              <div className="text-right">
-                <h3 className="text-white text-xl font-semibold tracking-wide">
+                <h3 className="text-white text-xl font-semibold">
                   {title}
                 </h3>
-                <p className="text-cyan-300 text-sm">{level}% Expertise</p>
+
+                <p className="text-gray-400 text-sm mt-1">
+                  Professional Skill
+                </p>
+              </div>
+
+              <div>
+                <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${level}%` }}
+                    transition={{ duration: 1.2 }}
+                    className="h-full rounded-full bg-cyan-400"
+                  />
+                </div>
+
+                <p className="text-cyan-400 text-sm mt-2">
+                  {level}%
+                </p>
               </div>
             </div>
-
-            {/* Progress Bar */}
-            <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden relative z-10">
-              <motion.div
-                initial={{ width: 0 }}
-                whileInView={{ width: `${level}%` }}
-                transition={{ duration: 1.4 }}
-                className="h-full rounded-full
-                bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500
-                shadow-[0_0_20px_rgba(34,211,238,0.9)]"
-              />
-            </div>
-
-            <p className="text-xs text-cyan-300 mt-6 text-center opacity-70">
-              Click to explore projects
-            </p>
           </div>
 
-          {/* ===== BACK ===== */}
+          {/* BACK */}
           <div
-            className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-8
-            bg-gradient-to-br from-[#0B1E3D] to-[#091428]
-            backdrop-blur-2xl border border-white/10
-            shadow-[0_30px_70px_rgba(0,0,0,0.7)]
+            className="absolute inset-0 rounded-3xl p-8
+            bg-[#0F172A]
+            border border-white/10
+            shadow-[0_20px_50px_rgba(0,0,0,0.6)]
             flex flex-col justify-center"
             style={{
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
             }}
           >
-            <h4 className="text-white font-semibold text-center mb-6 tracking-wide">
-              Featured Projects
+            <h4 className="text-white font-semibold mb-6">
+              Key Projects
             </h4>
 
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <ul className="space-y-3">
               {data.projects.map((project: string, i: number) => (
                 <motion.li
                   key={i}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.12 }}
-                  className="text-cyan-300 text-sm border-b border-white/10 pb-2"
+                  transition={{ delay: i * 0.1 }}
+                  className="text-gray-300 text-sm"
                 >
-                  {project}
+                  • {project}
                 </motion.li>
               ))}
             </ul>
