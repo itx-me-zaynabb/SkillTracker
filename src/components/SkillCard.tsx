@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable react-hooks/rules-of-hooks */
 import { useRef, useState, type FC } from "react";
 import {
   motion,
@@ -51,8 +49,6 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
   if (!data) return null;
   const Icon = data.icon;
 
-  const isPrimary = title === "React.js";
-
   // Smooth Tilt
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -85,9 +81,7 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.12 }}
       viewport={{ once: true }}
-      className={`relative w-full max-w-[340px] h-[380px] ${
-        isPrimary ? "scale-110" : ""
-      }`}
+      className="relative w-full max-w-[320px] h-[360px]"
       style={{ perspective: 1500 }}
     >
       <motion.div
@@ -95,7 +89,7 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
         onMouseMove={handleMove}
         onMouseLeave={reset}
         style={{ rotateX, rotateY }}
-        whileHover={{ y: -8 }}
+        whileHover={{ y: -6 }}
         transition={{ type: "spring", stiffness: 200 }}
         className="relative w-full h-full cursor-pointer rounded-3xl"
       >
@@ -108,27 +102,17 @@ const SkillCard: FC<SkillCardProps> = ({ title, level, index }) => {
         >
           {/* FRONT */}
           <div
-            className={`absolute inset-0 rounded-3xl p-8
-            backdrop-blur-xl border border-white/10
-            shadow-[0_20px_50px_rgba(0,0,0,0.5)]
-            ${
-              isPrimary
-                ? "bg-gradient-to-br from-cyan-500/10 to-blue-500/10"
-                : "bg-white/5"
-            }`}
+            className="absolute inset-0 rounded-3xl p-8
+            bg-white/5 backdrop-blur-xl
+            border border-white/10
+            shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
             style={{ backfaceVisibility: "hidden" }}
           >
             <div className="flex flex-col h-full justify-between">
               <div>
-                <div
-                  className={`w-14 h-14 flex items-center justify-center 
-                  rounded-2xl mb-6
-                  ${
-                    isPrimary
-                      ? "bg-gradient-to-br from-cyan-500/30 to-blue-500/30"
-                      : "bg-white/10"
-                  }`}
-                >
+                <div className="w-14 h-14 flex items-center justify-center 
+                rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20
+                mb-6">
                   <Icon size={28} className="text-cyan-400" />
                 </div>
 
