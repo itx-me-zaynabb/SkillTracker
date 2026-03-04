@@ -6,7 +6,7 @@ const Hero: FC = () => {
   const bubbles = Array.from({ length: 25 });
 
   return (
-    <section className="relative h-screen flex flex-col md:flex-row items-center justify-between px-6 overflow-hidden perspective-[1200px]">
+    <section className="relative min-h-screen flex flex-col md:flex-row items-center justify-between px-6 md:px-12 lg:px-20 py-16 overflow-hidden">
       
       {/* Background Bubbles */}
       <div className="bubbles">
@@ -23,7 +23,7 @@ const Hero: FC = () => {
           hidden: {},
           visible: { transition: { staggerChildren: 0.2 } },
         }}
-        className="flex-1 z-10 max-w-lg text-center md:text-left"
+        className="flex-1 z-10 max-w-lg text-center md:text-left mb-12 md:mb-0"
       >
         <motion.div
           variants={{
@@ -41,16 +41,11 @@ const Hero: FC = () => {
             visible: { opacity: 1, y: 0, rotateX: 0 },
           }}
           transition={{ duration: 1 }}
-          whileHover={{
-            rotateX: 5,
-            rotateY: -5,
-            scale: 1.02,
-          }}
-          className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight"
+          className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight"
           style={{ transformStyle: "preserve-3d" }}
         >
           Upgrade Your Skills with{" "}
-          <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(34,211,238,0.6)]">
+          <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
             Interactive Learning
           </span>
         </motion.h1>
@@ -60,7 +55,7 @@ const Hero: FC = () => {
             hidden: { opacity: 0, y: 40 },
             visible: { opacity: 1, y: 0 },
           }}
-          className="text-muted mb-6 text-lg"
+          className="text-gray-400 mb-6 text-base md:text-lg"
         >
           Add courses, track progress, and level up your skills with interactive dashboards & animations.
         </motion.p>
@@ -68,13 +63,10 @@ const Hero: FC = () => {
         <motion.button
           whileHover={{
             scale: 1.08,
-            rotateX: 6,
-            rotateY: -6,
             boxShadow: "0px 15px 40px rgba(34,211,238,0.5)",
           }}
           whileTap={{ scale: 0.95 }}
           className="btn-accent transition-all duration-300"
-          style={{ transformStyle: "preserve-3d" }}
         >
           Add Course
         </motion.button>
@@ -82,22 +74,16 @@ const Hero: FC = () => {
 
       {/* RIGHT CARD */}
       <motion.div
-        initial={{ opacity: 0, x: 50, rotateY: 10 }}
-        animate={{ opacity: 1, x: 0, rotateY: 0 }}
+        initial={{ opacity: 0, x: 50 }}
+        animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1 }}
-        whileHover={{
-          rotateY: -5,
-          rotateX: 5,
-          scale: 1.02,
-        }}
-        className="relative flex-1 max-w-sm h-[310px] md:h-[330px] glass-card p-6 mt-10 md:mt-0 transition-transform duration-300 overflow-hidden"
-        style={{ transformStyle: "preserve-3d" }}
+        className="relative flex-1 w-full max-w-sm h-[280px] sm:h-[320px] md:h-[340px] glass-card p-6 transition-transform duration-300 overflow-hidden"
       >
         {/* Background Animated Text */}
         <motion.div
           animate={{ y: [0, -10, 0] }}
           transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-          className="absolute inset-0 flex items-center justify-center text-6xl font-bold text-white opacity-5 select-none pointer-events-none"
+          className="absolute inset-0 flex items-center justify-center text-5xl md:text-6xl font-bold text-white opacity-5 select-none pointer-events-none"
         >
           LEVEL UP
         </motion.div>
@@ -106,7 +92,7 @@ const Hero: FC = () => {
           Your Courses
         </h2>
 
-        <p className="text-muted text-sm mb-6 text-center relative z-10">
+        <p className="text-gray-400 text-sm mb-6 text-center relative z-10">
           Floating icons represent active courses & achievements
         </p>
 

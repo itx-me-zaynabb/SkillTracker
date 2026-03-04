@@ -6,6 +6,7 @@ import Courses from './components/Courses'
 import SkillCard from './components/SkillCard'
 import ProgressTracker from './components/ProgressTracker'
 import Footer from './components/Footer'
+import SkillAnalytics from './components/SkillAnalytics'
 
 function App() {
 
@@ -14,8 +15,9 @@ function App() {
     <Navbar/>
       <Hero />
       <Courses />
-      <SkillCard title="React.js" level={85} />
+      <SkillCard title="React.js" level={85} index={0} />
       <ProgressTracker />
+      <SkillAnalytics/>
       <Footer/>
      </>
   )
