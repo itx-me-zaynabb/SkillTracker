@@ -7,6 +7,7 @@ import SkillCard from './components/SkillCard'
 import ProgressTracker from './components/ProgressTracker'
 import Footer from './components/Footer'
 import SkillAnalytics from './components/SkillAnalytics'
+import Achievements from './components/Achievements'
 
 function App() {
 
@@ -17,7 +18,8 @@ function App() {
       <Courses />
       <SkillCard title="React.js" level={85} index={0} />
       <ProgressTracker />
-      <SkillAnalytics/>
+      <SkillAnalytics />
+      <Achievements/>
       <Footer/>
      </>
   )
