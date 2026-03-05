@@ -10,6 +10,7 @@ import Footer from './components/Footer'
 import SkillAnalytics from './components/SkillAnalytics'
 import Achievements from './components/Achievements'
 import { ThemeProvider } from './components/context/ThemeContext';
+import SkillProgressChart from './components/SkillProgressChart'
 
 
 
@@ -23,9 +24,10 @@ function App() {
       <Courses />
       <SkillCard title="React.js" level={85} index={0} />
       <ProgressTracker />
-      <SkillAnalytics />
+        <SkillAnalytics />
+        <SkillProgressChart/>
       <Achievements/>
-      <Footer />
+        <Footer />
       </ThemeProvider>
      </>
   )
