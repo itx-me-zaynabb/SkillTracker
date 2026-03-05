@@ -9,7 +9,7 @@ import ProgressTracker from './components/ProgressTracker'
 import Footer from './components/Footer'
 import SkillAnalytics from './components/SkillAnalytics'
 import Achievements from './components/Achievements'
-import { ThemeProvider } from "./context/ThemeContext";
+import { ThemeProvider } from './components/context/ThemeContext';
 
 
 

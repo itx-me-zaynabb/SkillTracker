@@ -1,6 +1,9 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import type { FC } from "react";
+import { useTheme } from "./context/ThemeContext";
 
 const Navbar: FC = () => {
+  const { dark } = useTheme();
   return (
     <nav className="w-full flex justify-between items-center py-6 px-6 md:px-12 z-50 fixed top-0 bg-[#0B1E3D]/70 backdrop-blur-md">
       <div className="text-white font-bold text-2xl">SkillTracker</div>
