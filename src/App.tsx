@@ -11,6 +11,7 @@ import SkillAnalytics from './components/SkillAnalytics'
 import Achievements from './components/Achievements'
 import { ThemeProvider } from './components/context/ThemeContext';
 import SkillProgressChart from './components/SkillProgressChart'
+import BackgroundBubbles from './components/BackgroundBubbles'
 
 
 
@@ -19,6 +20,7 @@ function App() {
   return (
     <>
       <ThemeProvider>
+        <BackgroundBubbles/>
     <Navbar/>
       <Hero />
       <Courses />
