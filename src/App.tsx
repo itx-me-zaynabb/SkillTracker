@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 
 import './index.css'
 import Hero from './components/Hero'
@@ -8,11 +9,15 @@ import ProgressTracker from './components/ProgressTracker'
 import Footer from './components/Footer'
 import SkillAnalytics from './components/SkillAnalytics'
 import Achievements from './components/Achievements'
+import { ThemeProvider } from "./context/ThemeContext";
+
+
 
 function App() {
 
   return (
     <>
+      <ThemeProvider>
     <Navbar/>
       <Hero />
       <Courses />
@@ -20,7 +25,8 @@ function App() {
       <ProgressTracker />
       <SkillAnalytics />
       <Achievements/>
-      <Footer/>
+      <Footer />
+      </ThemeProvider>
      </>
   )
 }
