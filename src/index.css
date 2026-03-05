@@ -1,7 +1,7 @@
 @import "tailwindcss";
 body {
-  background-color: white;
-  color: black;
+  background-color: rgb(34, 5, 5);
+  color: whitesmoke;
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
