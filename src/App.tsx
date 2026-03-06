@@ -15,7 +15,7 @@ import MilestoneCarousel from './components/MilestoneCarousel'
 import SkillComparison from './components/SkillComparison'
 import TrendingCourses from './components/TrendingCourses'
 import CommunityLeaderboard from './components/CommunityLeaderbord'
-import SkillProjectCard from './components/SkillProjectCard'
+import SkillProjectCards from './components/SkillProjectCard'
 
 
 
@@ -28,13 +28,8 @@ function App() {
     <Navbar/>
       <Hero />
       <Courses />
-      <SkillProjectCard project={{
-        title: "Sample Project",
-        difficulty: "Intermediate",
-        time: "2 weeks",
-        stack: ["React", "TypeScript"],
-        icon: "💻"
-      }} index={0} />
+      <SkillProjectCards/>
+      
         <ProgressTracker />
         <LearningPath />
         <TrendingCourses/>
