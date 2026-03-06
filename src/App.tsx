@@ -15,6 +15,7 @@ import SkillComparison from './components/SkillComparison'
 import TrendingCourses from './components/TrendingCourses'
 import CommunityLeaderboard from './components/CommunityLeaderbord'
 import SkillProjectCards from './components/SkillProjectCard'
+import SkillRoadmap from './components/SkillRoadmap'
 
 
 
@@ -34,7 +35,7 @@ function App() {
         <TrendingCourses/>
         <SkillAnalytics />
         <SkillProgressChart />
-        <Skill
+        <SkillRoadmap/>
         <MilestoneCarousel />
        
         <CommunityLeaderboard/>
