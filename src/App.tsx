@@ -27,23 +27,37 @@ function App() {
   return (
     <>
       <ThemeProvider>
-    <Navbar/>
-      <Hero />
-        
-         <SkillComparison />
-      <SkillProjectCards/>
-        <ProgressTracker />
-        <LearningPath />
-        <TrendingCourses/>
-        <SkillAnalytics />
-        <SkillProgressChart />
-        <SkillRoadmap/>
-        <MilestoneCarousel />
-       <DailyChallenge/>
-        <CommunityLeaderboard />
-        <CTASection/>
-      <Achievements/>
-        <Footer />
+   <Navbar />
+
+<Hero />
+
+<SkillComparison />
+
+<LearningPath />
+
+<SkillProjectCards />
+
+<TrendingCourses />
+
+<DailyChallenge />
+
+<SkillRoadmap />
+
+<ProgressTracker />
+
+<SkillProgressChart />
+
+<SkillAnalytics />
+
+<MilestoneCarousel />
+
+<Achievements />
+
+<CommunityLeaderboard />
+
+<CTASection />
+
+<Footer />
       </ThemeProvider>
     </>
   )
