@@ -34,6 +34,7 @@ function App() {
         <TrendingCourses/>
         <SkillAnalytics />
         <SkillProgressChart />
+        <Skill
         <MilestoneCarousel />
        
         <CommunityLeaderboard/>
