@@ -12,6 +12,7 @@ import Achievements from './components/Achievements'
 import { ThemeProvider } from './components/context/ThemeContext';
 import SkillProgressChart from './components/SkillProgressChart'
 import LearningPath from './components/LearningPath'
+import MilestoneCarousel from './components/MilestoneCarousel'
 
 
 
@@ -28,7 +29,8 @@ function App() {
         <ProgressTracker />
         <LearningPath/>
         <SkillAnalytics />
-        <SkillProgressChart/>
+        <SkillProgressChart />
+        <MilestoneCarousel/>
       <Achievements/>
         <Footer />
       </ThemeProvider>
