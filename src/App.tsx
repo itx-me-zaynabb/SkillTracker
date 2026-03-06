@@ -4,7 +4,7 @@ import './index.css'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import Courses from './components/Courses'
-import SkillCard from './components/SkillCard'
+import SkillCard from './components/SkillProjectCard'
 import ProgressTracker from './components/ProgressTracker'
 import Footer from './components/Footer'
 import SkillAnalytics from './components/SkillAnalytics'
@@ -15,6 +15,7 @@ import LearningPath from './components/LearningPath'
 import MilestoneCarousel from './components/MilestoneCarousel'
 import SkillComparison from './components/SkillComparison'
 import TrendingCourses from './components/TrendingCourses'
+import CommunityLeaderboard from './components/CommunityLeaderbord'
 
 
 
@@ -34,7 +35,8 @@ function App() {
         <SkillAnalytics />
         <SkillProgressChart />
         <MilestoneCarousel />
-        <SkillComparison/>
+        <SkillComparison />
+        <CommunityLeaderboard/>
       <Achievements/>
         <Footer />
       </ThemeProvider>

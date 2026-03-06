@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/purity */
 import type { FC } from "react";
-import SkillCard from "./SkillCard";
+import SkillCard from "./SkillProjectCard";
 
 const skillTitles = ["React.js", "TypeScript", "Node.js", "MongoDB", "TailwindCSS"];
 
