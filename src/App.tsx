@@ -3,7 +3,6 @@
 import './index.css'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
-import Courses from './components/Courses'
 import ProgressTracker from './components/ProgressTracker'
 import Footer from './components/Footer'
 import SkillAnalytics from './components/SkillAnalytics'
@@ -27,7 +26,7 @@ function App() {
       <ThemeProvider>
     <Navbar/>
       <Hero />
-        <Courses />
+        
          <SkillComparison />
       <SkillProjectCards/>
         <ProgressTracker />
