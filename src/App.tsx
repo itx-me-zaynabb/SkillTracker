@@ -14,6 +14,7 @@ import SkillProgressChart from './components/SkillProgressChart'
 import LearningPath from './components/LearningPath'
 import MilestoneCarousel from './components/MilestoneCarousel'
 import SkillComparison from './components/SkillComparison'
+import TrendingCourses from './components/TrendingCourses'
 
 
 
@@ -28,7 +29,8 @@ function App() {
       <Courses />
       <SkillCard title="React.js" level={85} index={0} />
         <ProgressTracker />
-        <LearningPath/>
+        <LearningPath />
+        <TrendingCourses/>
         <SkillAnalytics />
         <SkillProgressChart />
         <MilestoneCarousel />
