@@ -1,85 +1,90 @@
 import { motion } from "framer-motion";
 
-const roadmap = [
+type RoadmapItem = {
+  phase: string;
+  title: string;
+  description: string;
+};
+
+const roadmap: RoadmapItem[] = [
   {
-    title: "Frontend Basics",
-    skills: ["HTML", "CSS", "JavaScript"]
+    phase: "Phase 1",
+    title: "Frontend Foundations",
+    description: "HTML, CSS, JavaScript, Git, responsive layouts"
   },
   {
-    title: "React Fundamentals",
-    skills: ["Components", "Props", "Hooks"]
+    phase: "Phase 2",
+    title: "React Development",
+    description: "React.js, hooks, reusable components, state management"
   },
   {
-    title: "Advanced React",
-    skills: ["Context API", "Performance", "Routing"]
+    phase: "Phase 3",
+    title: "Advanced UI",
+    description: "TypeScript, TailwindCSS, Framer Motion animations"
   },
   {
-    title: "Full Stack Integration",
-    skills: ["Node.js", "APIs", "MongoDB"]
+    phase: "Phase 4",
+    title: "Real Projects",
+    description: "Dashboards, AI tools, API integrations"
+  },
+  {
+    phase: "Phase 5",
+    title: "Job Ready",
+    description: "Portfolio, GitHub projects, recruiter ready UI"
   }
 ];
 
 export default function SkillRoadmap() {
   return (
-    <section className="py-24 px-6 max-w-6xl mx-auto">
+    <section className="relative py-24 px-6 bg-[#0B1E3D] overflow-hidden">
+      
+      {/* title */}
+      <motion.h2
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="text-center text-4xl md:text-5xl font-bold text-white mb-20"
+      >
+        Skill Development Roadmap
+      </motion.h2>
 
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-white">
-          Learning Roadmap
-        </h2>
-        <p className="text-gray-400 mt-3">
-          Follow the path to become a full stack developer
-        </p>
-      </div>
+      {/* timeline */}
+      <div className="relative max-w-5xl mx-auto">
 
-      <div className="relative">
+        {/* vertical line */}
+        <div className="absolute left-1/2 top-0 h-full w-[2px] bg-gradient-to-b from-cyan-400 to-blue-500 transform -translate-x-1/2" />
 
-        <div className="absolute left-1/2 top-0 w-[2px] h-full bg-white/10 -translate-x-1/2"/>
-
-        <div className="space-y-16">
-
-          {roadmap.map((item, i) => (
-
+        {roadmap.map((item, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, x: index % 2 === 0 ? -80 : 80 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className={`mb-16 flex ${
+              index % 2 === 0 ? "justify-start" : "justify-end"
+            }`}
+          >
+            {/* card */}
             <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.2 }}
-              viewport={{ once: true }}
-              className="flex flex-col md:flex-row items-center md:items-start gap-6"
+              whileHover={{ scale: 1.05 }}
+              className="relative w-full md:w-[45%] bg-gradient-to-br from-[#112A52] to-[#0B1E3D] border border-cyan-500/30 rounded-2xl p-6 shadow-lg"
             >
+              {/* glowing dot */}
+              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 md:left-auto md:-right-8 md:translate-x-0 w-5 h-5 bg-cyan-400 rounded-full shadow-[0_0_15px_#22d3ee]" />
 
-              <div className="bg-cyan-500 w-6 h-6 rounded-full shadow-lg shadow-cyan-500/40"/>
+              <p className="text-cyan-400 text-sm mb-2">{item.phase}</p>
 
-              <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 w-full md:w-[400px]">
+              <h3 className="text-white text-xl font-semibold mb-2">
+                {item.title}
+              </h3>
 
-                <h3 className="text-white font-semibold text-lg mb-3">
-                  {item.title}
-                </h3>
-
-                <div className="flex flex-wrap gap-2">
-
-                  {item.skills.map((skill, index) => (
-                    <span
-                      key={index}
-                      className="text-sm bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-full"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-
-                </div>
-
-              </div>
-
+              <p className="text-gray-300 text-sm">
+                {item.description}
+              </p>
             </motion.div>
-
-          ))}
-
-        </div>
-
+          </motion.div>
+        ))}
       </div>
-
     </section>
   );
 }
