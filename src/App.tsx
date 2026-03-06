@@ -13,6 +13,7 @@ import { ThemeProvider } from './components/context/ThemeContext';
 import SkillProgressChart from './components/SkillProgressChart'
 import LearningPath from './components/LearningPath'
 import MilestoneCarousel from './components/MilestoneCarousel'
+import SkillComparison from './components/SkillComparison'
 
 
 
@@ -30,7 +31,8 @@ function App() {
         <LearningPath/>
         <SkillAnalytics />
         <SkillProgressChart />
-        <MilestoneCarousel/>
+        <MilestoneCarousel />
+        <SkillComparison/>
       <Achievements/>
         <Footer />
       </ThemeProvider>
