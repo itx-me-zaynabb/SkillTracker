@@ -27,16 +27,16 @@ function App() {
       <ThemeProvider>
     <Navbar/>
       <Hero />
-      <Courses />
+        <Courses />
+         <SkillComparison />
       <SkillProjectCards/>
-      
         <ProgressTracker />
         <LearningPath />
         <TrendingCourses/>
         <SkillAnalytics />
         <SkillProgressChart />
         <MilestoneCarousel />
-        <SkillComparison />
+       
         <CommunityLeaderboard/>
       <Achievements/>
         <Footer />
