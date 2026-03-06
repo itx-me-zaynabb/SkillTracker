@@ -16,6 +16,7 @@ import TrendingCourses from './components/TrendingCourses'
 import CommunityLeaderboard from './components/CommunityLeaderbord'
 import SkillProjectCards from './components/SkillProjectCard'
 import SkillRoadmap from './components/SkillRoadmap'
+import DailyChallenge from './components/DailyChallenges'
 
 
 
@@ -37,12 +38,12 @@ function App() {
         <SkillProgressChart />
         <SkillRoadmap/>
         <MilestoneCarousel />
-       
+       <DailyChallenge/>
         <CommunityLeaderboard/>
       <Achievements/>
         <Footer />
       </ThemeProvider>
-     </>
+    </>
   )
 }
 
