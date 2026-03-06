@@ -1,5 +1,7 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { FC } from "react";
-import { motion } from "framer-motion";
+import { motion, useAnimation, AnimatePresence } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 
 const skills = [
   { name: "React", percent: 85, color: "#61dafb" },
@@ -8,20 +10,30 @@ const skills = [
 ];
 
 const SkillAnalytics: FC = () => {
+  const controls = useAnimation();
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 });
+
+  if (inView) controls.start("visible");
+
   return (
     <section className="py-24 px-6 md:px-12 bg-[#0B1E3D]">
       <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-16">
         Skill Analytics
       </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+      <div
+        ref={ref}
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 max-w-6xl mx-auto"
+      >
         {skills.map((skill, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: i * 0.2, duration: 0.8 }}
+            variants={{
+              hidden: { opacity: 0, y: 40 },
+              visible: { opacity: 1, y: 0, transition: { delay: i * 0.2 } },
+            }}
+            initial="hidden"
+            animate={controls}
             whileHover={{
               scale: 1.05,
               boxShadow: `0 0 20px ${skill.color}`,
@@ -31,8 +43,7 @@ const SkillAnalytics: FC = () => {
             <motion.div
               className="relative w-32 h-32 mx-auto mb-6"
               initial={{ rotate: -90 }}
-              whileInView={{ rotate: 0 }}
-              viewport={{ once: true }}
+              animate={{ rotate: 0 }}
             >
               {/* Background Circle */}
               <div className="absolute inset-0 rounded-full border-8 border-white/10"></div>
@@ -40,19 +51,21 @@ const SkillAnalytics: FC = () => {
               {/* Animated Progress Circle */}
               <motion.div
                 className="absolute inset-0 rounded-full border-8"
-                style={{ borderColor: skill.color, clipPath: "inset(100% 0 0 0)" }}
-                whileInView={{ clipPath: `inset(${100 - skill.percent}% 0 0 0)` }}
+                style={{
+                  borderColor: skill.color,
+                  clipPath: "inset(0 0 100% 0)",
+                }}
+                initial={{ clipPath: "inset(100% 0 0 0)" }}
+                animate={{ clipPath: `inset(${100 - skill.percent}% 0 0 0)` }}
                 transition={{ duration: 1.5, ease: "easeInOut" }}
-                viewport={{ once: true }}
               ></motion.div>
 
-              {/* Percentage Text */}
+              {/* Animated Percentage */}
               <motion.div
                 className="absolute inset-0 flex items-center justify-center text-white font-bold text-xl md:text-2xl"
                 initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 0.8 }}
-                viewport={{ once: true }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1 }}
               >
                 {skill.percent}%
               </motion.div>
