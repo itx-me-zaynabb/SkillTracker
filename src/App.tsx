@@ -17,6 +17,7 @@ import CommunityLeaderboard from './components/CommunityLeaderbord'
 import SkillProjectCards from './components/SkillProjectCard'
 import SkillRoadmap from './components/SkillRoadmap'
 import DailyChallenge from './components/DailyChallenges'
+import CTASection from './components/CTASection'
 
 
 
@@ -39,7 +40,8 @@ function App() {
         <SkillRoadmap/>
         <MilestoneCarousel />
        <DailyChallenge/>
-        <CommunityLeaderboard/>
+        <CommunityLeaderboard />
+        <CTASection/>
       <Achievements/>
         <Footer />
       </ThemeProvider>
