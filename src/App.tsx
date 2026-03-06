@@ -11,6 +11,7 @@ import SkillAnalytics from './components/SkillAnalytics'
 import Achievements from './components/Achievements'
 import { ThemeProvider } from './components/context/ThemeContext';
 import SkillProgressChart from './components/SkillProgressChart'
+import LearningPath from './components/LearningPath'
 
 
 
@@ -24,7 +25,8 @@ function App() {
       <Hero />
       <Courses />
       <SkillCard title="React.js" level={85} index={0} />
-      <ProgressTracker />
+        <ProgressTracker />
+        <LearningPath/>
         <SkillAnalytics />
         <SkillProgressChart/>
       <Achievements/>
