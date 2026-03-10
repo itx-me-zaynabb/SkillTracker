@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { type FC } from "react";
 import { motion } from "framer-motion";
 
 const badges = ["🔥 7 Day Streak", "🚀 Fast Learner", "💎 Top Performer"];
