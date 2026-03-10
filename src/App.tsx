@@ -7,7 +7,6 @@ import ProgressTracker from './components/ProgressTracker'
 import Footer from './components/Footer'
 import SkillAnalytics from './components/SkillAnalytics'
 import Achievements from './components/Achievements'
-import { ThemeProvider } from './components/context/ThemeContext';
 import SkillProgressChart from './components/SkillProgressChart'
 import LearningPath from './components/LearningPath'
 import MilestoneCarousel from './components/MilestoneCarousel'
@@ -26,7 +25,7 @@ function App() {
 
   return (
     <>
-      <ThemeProvider>
+     
    <Navbar />
 
 <Hero />
@@ -58,7 +57,7 @@ function App() {
 <CTASection />
 
 <Footer />
-      </ThemeProvider>
+     
     </>
   )
 }
