@@ -1,13 +1,12 @@
-// FloatingIcons.tsx
 import type { FC } from "react";
 import { motion } from "framer-motion";
 
 const icons = [
-  { icon: "🎓", x: "15%", y: "25%" },
-  { icon: "📚", x: "65%", y: "20%" },
-  { icon: "💻", x: "20%", y: "65%" },
-  { icon: "📝", x: "70%", y: "60%" },
-  { icon: "🖥️", x: "45%", y: "40%" },
+  { icon: "🎓", x: "15%", y: "55%" },
+  { icon: "📚", x: "70%", y: "60%" },
+  { icon: "💻", x: "25%", y: "80%" },
+  { icon: "📝", x: "60%", y: "75%" },
+  { icon: "🖥️", x: "45%", y: "65%" },
 ];
 
 const FloatingIcons: FC = () => {
@@ -32,7 +31,7 @@ const FloatingIcons: FC = () => {
             y: -10,
           }}
         >
-          {/* Glow layer */}
+          {/* Glow */}
           <motion.span
             className="absolute inset-0 blur-xl opacity-0"
             whileHover={{
@@ -45,7 +44,7 @@ const FloatingIcons: FC = () => {
             {item.icon}
           </motion.span>
 
-          {/* Main Icon */}
+          {/* Icon */}
           <motion.span
             className="relative drop-shadow-[0_0_12px_rgba(34,211,238,0.6)]"
             whileHover={{
