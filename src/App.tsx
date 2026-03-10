@@ -1,10 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 import './index.css'
-import Hero from './components/Hero'
+
 import Navbar from './components/Navbar'
-import ProgressTracker from './components/ProgressTracker'
 import Footer from './components/Footer'
+
+import Hero from './components/Hero'
+import ProgressTracker from './components/ProgressTracker'
 import SkillAnalytics from './components/SkillAnalytics'
 import Achievements from './components/Achievements'
 import SkillProgressChart from './components/SkillProgressChart'
@@ -18,46 +20,63 @@ import SkillRoadmap from './components/SkillRoadmap'
 import DailyChallenge from './components/DailyChallenges'
 import CTASection from './components/CTASection'
 
-
-
+import { Routes, Route } from "react-router-dom"
 
 function App() {
 
   return (
     <>
-     
-   <Navbar />
 
-<Hero />
+      <Navbar />
 
-<SkillComparison />
+      <Routes>
 
-<LearningPath />
+        {/* HOME PAGE */}
 
-<SkillProjectCards />
+        <Route path="/" element={
+          <>
+            <Hero />
+            <SkillComparison />
+            <TrendingCourses />
+            <DailyChallenge />
+            <CTASection />
+          </>
+        } />
 
-<TrendingCourses />
+        {/* LEARNING PAGE */}
 
-<DailyChallenge />
+        <Route path="/learning" element={
+          <>
+            <LearningPath />
+            <SkillProjectCards />
+            <SkillRoadmap />
+            <ProgressTracker />
+          </>
+        } />
 
-<SkillRoadmap />
+        {/* ANALYTICS PAGE */}
 
-<ProgressTracker />
+        <Route path="/analytics" element={
+          <>
+            <SkillProgressChart />
+            <SkillAnalytics />
+            <MilestoneCarousel />
+            <Achievements />
+          </>
+        } />
 
-<SkillProgressChart />
+        {/* COMMUNITY PAGE */}
 
-<SkillAnalytics />
+        <Route path="/community" element={
+          <>
+            <CommunityLeaderboard />
+          </>
+        } />
 
-<MilestoneCarousel />
+      </Routes>
 
-<Achievements />
+      <Footer />
 
-<CommunityLeaderboard />
-
-<CTASection />
-
-<Footer />
-     
     </>
   )
 }
