@@ -83,7 +83,6 @@ Dynamic skill visualization powered by Recharts.
 
 Community-based ranking UI.
 
-*(You can add screenshots here later)*
 
 ---
 
